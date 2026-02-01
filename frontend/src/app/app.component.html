@@ -1,0 +1,32 @@
+<div class="container">
+  <header>
+    <h1>📦 Gestión de Inventario</h1>
+    <p>Administra tus productos de forma rápida y sencilla</p>
+  </header>
+  
+  <section class="form-card">
+    <h3>Agregar Nuevo Producto</h3>
+    <form class="product-form">
+      <div class="input-group">
+        <input [(ngModel)]="nuevo.nombre" name="nombre" placeholder="Nombre del producto" required>
+        <input [(ngModel)]="nuevo.precio" name="precio" type="number" placeholder="Precio ($)" required>
+      </div>
+      <button type="button" (click)="crear()" class="btn-save">Guardar Producto</button>
+    </form>
+  </section>
+
+  <section class="grid">
+    <div *ngFor="let p of productos" class="card">
+      <div class="card-icon">🏷️</div>
+      <div class="card-info">
+        <span class="p-name">{{ p.nombre }}</span>
+        <span class="p-price">$ {{ p.precio | number:'1.2-2' }}</span>
+      </div>
+      <button (click)="eliminar(p._id)" class="btn-delete" title="Eliminar">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path fill="currentColor" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+</div>
